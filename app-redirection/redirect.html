@@ -3,11 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Worship Companion | Open in App Store</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="https://portfolio-reynold29.vercel.app/favicon.ico">
-    <meta name="description" content="Open Worship Companion in your device's app store.">
+    <title>Worship Companion — Get the app</title>
+    <meta name="description" content="Modern songbook and stage utility for worship teams. Download on the App Store or Google Play.">
+    <link rel="canonical" href="https://projects.reyziehomelab.com/app-redirection/">
+    <link rel="icon" type="image/png" href="https://projects.reyziehomelab.com/app-redirection/worship_logo.png">
+    <link rel="apple-touch-icon" href="https://projects.reyziehomelab.com/app-redirection/worship_logo.png">
+    <link rel="stylesheet" href="/app-redirection/style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Reynold">
+    <meta property="og:title" content="Worship Companion — Get the app">
+    <meta property="og:description" content="Modern songbook and stage utility for worship teams. Download on the App Store or Google Play.">
+    <meta property="og:url" content="https://projects.reyziehomelab.com/app-redirection/">
+    <meta property="og:image" content="https://projects.reyziehomelab.com/app-redirection/worship_logo.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Worship Companion — Get the app">
+    <meta name="twitter:description" content="Modern songbook and stage utility for worship teams. Download on the App Store or Google Play.">
+    <meta name="twitter:image" content="https://projects.reyziehomelab.com/app-redirection/worship_logo.png">
 </head>
 <body>
     <div class="blob blob-1"></div>
@@ -17,7 +31,7 @@
         <div class="glass-card">
             <!-- App Icon with PNG -->
             <div class="app-icon">
-                <img src="worship_logo.png" alt="Worship Companion Logo">
+                <img src="/app-redirection/worship_logo.png" alt="App logo">
             </div>
 
             <div id="loading-state">
@@ -31,7 +45,7 @@
                 <p id="choice-desc">We couldn't automatically redirect you. Please select your device's app store below.</p>
                 <div class="store-buttons">
                     <a href="#" class="btn btn-primary" id="android-btn">
-                        <img src="google_play_logo.svg" alt="Google Play Icon" style="width: 20px; height: 20px;">
+                        <img src="/app-redirection/google_play_logo.svg" alt="Google Play Icon" style="width: 20px; height: 20px;">
                         Google Play Store
                     </a>
                     <a href="#" class="btn btn-secondary" id="ios-btn">
@@ -45,89 +59,6 @@
         </div>
     </div>
 
-    <script>
-        /**
-         * App Configuration Data
-         */
-        const APPS = {
-            'worship': {
-                name: "Worship Companion",
-                android: "https://play.google.com/store/apps/details?id=com.reyzie.worshipcompanion",
-                ios: "https://apps.apple.com/in/app/worship-companion/id6759990066",
-                logo: "worship_logo.png"
-            },
-            'hymns': {
-                name: "CSI Hymns Book",
-                android: "https://play.google.com/store/apps/details?id=com.reyzie.hymns",
-                ios: "https://apps.apple.com/us/app/csi-hymns-book/id6759966582",
-                logo: "hymns_logo.png" // Fallback to worship_logo.png if not found
-            }
-        };
-
-        function getAppConfig() {
-            const params = new URLSearchParams(window.location.search);
-            const appKey = params.get('app')?.toLowerCase() || 'worship';
-            return APPS[appKey] || APPS['worship'];
-        }
-
-        const config = getAppConfig();
-
-        // ─── Debug Info ───
-        console.log('App Config Loaded:', config.name);
-        
-        // Dynamically update UI
-        document.getElementById('android-btn').href = config.android;
-        document.getElementById('ios-btn').href = config.ios;
-        document.querySelector('.app-icon img').src = config.logo;
-        document.querySelectorAll('strong').forEach(el => el.textContent = config.name);
-        
-        // Handle logo fallback
-        const logoImg = document.querySelector('.app-icon img');
-        logoImg.onerror = function() {
-            console.log('Logo failed to load, using default.');
-            this.src = "worship_logo.png";
-        };
-
-        function redirect() {
-            const userAgent = (navigator.userAgent || navigator.vendor || window.opera).toLowerCase();
-            const loadingState = document.getElementById('loading-state');
-            const choiceState = document.getElementById('choice-state');
-
-            console.log('Detecting platform:', userAgent);
-
-            let targetUrl = null;
-
-            // 1. Android Detection
-            if (userAgent.indexOf("android") > -1) {
-                targetUrl = config.android;
-            } 
-            // 2. iOS Detection
-            else if (/ipad|iphone|ipod/.test(userAgent) && !window.MSStream) {
-                targetUrl = config.ios;
-            }
-
-            if (targetUrl) {
-                console.log('Redirecting to:', targetUrl);
-                // Try immediate redirect
-                window.location.replace(targetUrl);
-                
-                // Fallback: If still on page after 2s, show choice
-                setTimeout(() => {
-                    if (!document.hidden) {
-                        loadingState.classList.add('hidden');
-                        choiceState.classList.remove('hidden');
-                    }
-                }, 2500);
-            } else {
-                // Desktop or unknown
-                console.log('Unknown platform, showing choice.');
-                loadingState.classList.add('hidden');
-                choiceState.classList.remove('hidden');
-            }
-        }
-
-        // Execute on load
-        window.addEventListener('load', redirect);
-    </script>
+    <script src="/app-redirection/app.js"></script>
 </body>
 </html>
