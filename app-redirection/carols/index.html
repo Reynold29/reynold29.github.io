@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Christmas Carols — CSI Hymns Book</title>
+    <meta name="description" content="Sing along with our church's Christmas carols. Get the CSI Hymns Book app for offline lyrics, favourites and more.">
+    <link rel="icon" type="image/png" href="/app-redirection/hymns_logo.png">
+    <link rel="apple-touch-icon" href="/app-redirection/hymns_logo.png">
+    <meta name="theme-color" content="#050919" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#87a2cf" media="(prefers-color-scheme: light)">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CSI Hymns Book">
+    <meta property="og:title" content="Christmas Carols — CSI Hymns Book">
+    <meta property="og:description" content="Open the carol list and sing along.">
+    <meta property="og:image" content="https://projects.reyziehomelab.com/app-redirection/hymns_logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="/app-redirection/carols/carols.css">
+    <link rel="stylesheet" href="/app-redirection/carols/christmas.css">
+</head>
+<body>
+    <header class="top">
+        <button id="back" class="icon-btn" type="button" aria-label="Back" hidden>&#8592;</button>
+        <div class="titles">
+            <h1 id="title">Christmas Carols</h1>
+            <p id="subtitle">CSI Hymns Book</p>
+        </div>
+        <button id="smaller" class="icon-btn" type="button" aria-label="Smaller text" hidden>A&minus;</button>
+        <button id="bigger" class="icon-btn" type="button" aria-label="Bigger text" hidden>A+</button>
+        <button id="effects" class="icon-btn" type="button" aria-label="Christmas effects">&#10052;</button>
+    </header>
+
+    <main>
+        <input id="search" type="search" placeholder="Search by title, number or lyrics" aria-label="Search carols" hidden>
+        <div id="content" aria-live="polite"><p class="note">Loading carols…</p></div>
+    </main>
+
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="side-lights left" aria-hidden="true"></div>
+    <div class="side-lights right" aria-hidden="true"></div>
+    <div class="fairy-string" aria-hidden="true"></div>
+    <div id="toast" class="toast" role="status"></div>
+
+    <dialog id="secrets">
+        <h2>Secrets in this season</h2>
+        <ul></ul>
+        <button id="motion" class="link" type="button" hidden>Turn on shake and tilt</button>
+        <div class="actions">
+            <button id="secrets-reset" class="link quiet" type="button">Reset</button>
+            <button id="secrets-close" class="link" type="button">Close</button>
+        </div>
+    </dialog>
+
+    <footer class="app-bar">
+        <img src="/app-redirection/hymns_logo.png" alt="">
+        <div>
+            <strong>Better in the app</strong>
+            <span>Offline lyrics, favourites, present mode</span>
+        </div>
+        <a id="bar-cta" class="cta" href="#">Get app</a>
+    </footer>
+
+    <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+        <div class="sheet">
+            <img src="/app-redirection/hymns_logo.png" alt="">
+            <h2 id="gate-title">Get the CSI Hymns Book app</h2>
+            <p>Every carol works offline, with favourites, bigger lyrics and present mode. It's free.</p>
+            <a id="gate-store" class="cta big" href="#">Download the app</a>
+            <a id="gate-store-alt" class="cta big alt" href="#" hidden>Download on the App Store</a>
+            <a id="gate-open" class="link" href="#" hidden>I already have it — open the app</a>
+            <button id="gate-skip" class="link quiet" type="button">Continue in the browser</button>
+        </div>
+    </div>
+
+    <noscript><p class="note">Please turn on JavaScript to see the carols.</p></noscript>
+    <script src="/app-redirection/carols/christmas-scene.js"></script>
+    <script src="/app-redirection/carols/christmas-sky.js"></script>
+    <script src="/app-redirection/carols/christmas.js"></script>
+    <script src="/app-redirection/carols/carols.js"></script>
+</body>
+</html>

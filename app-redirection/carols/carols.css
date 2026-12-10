@@ -1,0 +1,207 @@
+:root {
+    --ground: #0e1124;
+    --ink: #f5efe4;
+    --ink-muted: rgba(245, 239, 228, 0.7);
+    --gold: #e9c27b;
+    --holly: #d6493d;
+    --pine: #8fd3aa;
+    --ice: #9cc8ff;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-high: rgba(255, 255, 255, 0.11);
+    --edge: rgba(233, 194, 123, 0.28);
+    --sheet: #171a33;
+    --bar: #151833;
+    --cap-snow: #eef3fc;
+    --cap-shadow: rgba(0, 0, 0, 0.35);
+    --sky: linear-gradient(#050919, #10183a 40%, #0e1124 75%, #080a16);
+    --top: #050919;
+    --on-gold: #201703;
+    --lyric-size: 1.15rem;
+}
+
+/* Dawn, for phones in light mode, as in the app. */
+@media (prefers-color-scheme: light) {
+    :root {
+        --ground: #f1f4f9;
+        --ink: #17203a;
+        --ink-muted: rgba(23, 32, 58, 0.7);
+        --gold: #9c6a17;
+        --holly: #b5362c;
+        --pine: #2d7a4f;
+        --ice: #2b62a8;
+        --glass: rgba(255, 255, 255, 0.62);
+        --glass-high: rgba(255, 255, 255, 0.85);
+        --edge: rgba(156, 106, 23, 0.3);
+        --sheet: #ffffff;
+        --bar: #ffffff;
+        --cap-snow: #ffffff;
+        --cap-shadow: rgba(60, 85, 130, 0.3);
+        --sky: linear-gradient(#87a2cf, #bccde8 35%, #f1f4f9 75%, #e1e8f2);
+        --top: #87a2cf;
+        --on-gold: #ffffff;
+    }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+    background: var(--sky) fixed, var(--ground);
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Kannada", sans-serif;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+body.locked { overflow: hidden; }
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    background: var(--top);
+}
+
+.titles { flex: 1; min-width: 0; }
+.top h1 { font-family: Georgia, serif; font-size: 1.25rem; overflow-wrap: anywhere; }
+.top p { color: var(--ink-muted); font-size: 0.8rem; }
+
+.icon-btn {
+    background: var(--glass);
+    color: var(--ink);
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    min-width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+
+#search {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    background: var(--glass);
+    color: var(--ink);
+    font-size: 1rem;
+}
+
+.row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 18px 16px 14px;
+    background: var(--glass);
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    color: var(--ink);
+    text-align: left;
+    text-decoration: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.row .num { color: var(--gold); font-weight: 700; min-width: 2.2em; }
+.row .label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.row small { display: block; color: var(--ink-muted); font-size: 0.8rem; margin-top: 2px; }
+
+.section { color: var(--gold); font-size: 0.85rem; margin: 20px 4px 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+.note { color: var(--ink-muted); text-align: center; padding: 48px 16px; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.tabs button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+.tabs button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); font-weight: 700; }
+
+.lyrics {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.75;
+    font-size: var(--lyric-size);
+}
+
+.meta { text-align: center; color: var(--ink-muted); font-size: 0.85rem; margin-bottom: 16px; }
+.credits { text-align: center; color: var(--ink-muted); font-size: 0.85rem; margin-top: 24px; }
+
+.pager { display: flex; gap: 8px; margin-top: 28px; }
+.icon-btn[aria-pressed="false"] { opacity: 0.45; }
+.pager button { flex: 1; justify-content: center; text-align: center; }
+.pager button:disabled { opacity: 0.35; cursor: default; }
+
+.app-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bar);
+    border-top: 1px solid var(--gold);
+}
+.app-bar img { width: 44px; height: 44px; border-radius: 10px; }
+.app-bar div { flex: 1; min-width: 0; }
+.app-bar strong { display: block; font-size: 0.95rem; }
+.app-bar span { color: var(--ink-muted); font-size: 0.78rem; }
+
+.cta {
+    background: var(--gold);
+    color: var(--on-gold);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.gate {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.sheet {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 28px 24px calc(24px + env(safe-area-inset-bottom));
+    background: var(--sheet);
+    border-radius: 28px 28px 0 0;
+    text-align: center;
+}
+.sheet img { width: 84px; height: 84px; border-radius: 20px; }
+.sheet h2 { font-family: Georgia, serif; font-size: 1.35rem; }
+.sheet p { color: var(--ink-muted); line-height: 1.5; }
+.cta.big { width: 100%; padding: 15px; font-size: 1.05rem; }
+.cta.alt { background: var(--ink); color: var(--ground); }
+.link { background: none; border: none; color: var(--gold); font-size: 0.95rem; cursor: pointer; text-decoration: none; padding: 6px; }
+.link.quiet { color: var(--ink-muted); font-size: 0.85rem; text-decoration: underline; }
