@@ -226,6 +226,8 @@
         const params = new URLSearchParams();
         if (church) params.set('church', church);
         if (song) params.set('song', song);
+        // iPhone has no store fallback for this link, so it's only offered as "I already have it".
+        if (isIos) return `csihymns://carol_share?${params}`;
         // Opens the app on this screen; goes to the Play Store if the app isn't installed.
         return `intent://carol_share?${params}#Intent;scheme=csihymns;package=com.reyzie.hymns;`
             + `S.browser_fallback_url=${encodeURIComponent(PLAY_URL)};end`;
@@ -240,7 +242,7 @@
         $('gate-store-alt').href = APP_STORE_URL;
         $('gate-store-alt').hidden = isIos || isAndroid; // on a computer, offer both stores
         $('gate-open').href = openInAppUrl();
-        $('gate-open').hidden = !isAndroid;
+        $('gate-open').hidden = !(isAndroid || isIos);
     }
 
     function showGate() {
