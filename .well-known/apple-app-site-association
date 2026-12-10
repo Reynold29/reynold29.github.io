@@ -9,6 +9,13 @@
                     "/worshipcompanion/lyrics*",
                     "/worshipcompanion/playlist*"
                 ]
+            },
+            {
+                "appID": "6854RXDB8K.com.reyzie.hymns",
+                "paths": [
+                    "/app-redirection/carols",
+                    "/app-redirection/carols/*"
+                ]
             }
         ]
     }
