@@ -21,7 +21,8 @@
             "namespace": "android_app",
             "package_name": "com.reyzie.hymns",
             "sha256_cert_fingerprints": [
-                "A9:9E:B9:7E:C2:CB:D5:D6:D6:2D:AA:5A:45:68:85:F5:62:A8:99:E3:41:1B:1C:39:79:FC:DD:0A:2B:E1:22:8C"
+                "A9:9E:B9:7E:C2:CB:D5:D6:D6:2D:AA:5A:45:68:85:F5:62:A8:99:E3:41:1B:1C:39:79:FC:DD:0A:2B:E1:22:8C",
+                "C0:B3:9D:AF:FC:4F:73:03:9E:00:95:AA:D6:18:BE:F5:41:24:9A:6C:D1:16:74:B3:A1:A6:65:E9:D2:48:C2:D2"
             ]
         }
     }
