@@ -95,10 +95,10 @@
     <p>The owner's own OAuth client ID and client secret, and the ID of the chosen upload folder, are stored in that same Redis database. Nothing else about Google data is kept besides the files described below. The token and settings stay until the owner removes them (see <a href="#your-choices">Revoking access and deleting data</a>).</p>
     <h3>Files on the server</h3>
     <ul>
-      <li>When <code>.gdul</code> is used on a file from Telegram, the file is first saved into a working folder on the owner's private server and then uploaded.</li>
-      <li>When <code>.gdown</code> is used, the downloaded file is saved into the bot's working folder on the server. It is not sent to the chat.</li>
+      <li>When <code>.gdul</code> is used on a file from Telegram, the owner chooses how it is sent. <strong>Direct</strong> passes the file from Telegram to Google Drive in pieces, and no copy is written to the server's disk. <strong>Via server</strong> downloads it into a temporary folder on the owner's private server, uploads it, checks that Google Drive holds the complete file, and then deletes the temporary copy. If that upload fails, the copy is kept so the owner can retry, and stays until he deletes it.</li>
+      <li>When <code>.gdul</code> is given a path on the server, that file is uploaded and left where it is.</li>
+      <li>When <code>.gdown</code> is used, the downloaded file is saved into the bot's working folder on the server. It is not sent to the chat, and it stays there until the owner deletes it.</li>
     </ul>
-    <p>These files stay on the server until the owner deletes them.</p>
     <h3>Telegram chat</h3>
     <p>Whatever appears in the Telegram chat (file names, links, listings) is received and stored by Telegram under Telegram's own terms. <code>.gdul</code> also pulls files that the owner sends in Telegram.</p>
 
@@ -123,7 +123,7 @@
       <li>Revoke access at <a href="https://myaccount.google.com/permissions" rel="noopener">https://myaccount.google.com/permissions</a>. The app's refresh token then stops working.</li>
       <li>Delete the stored token from the Redis database.</li>
       <li>Delete the credentials file on the server.</li>
-      <li>Delete any downloaded or uploaded files left in the server's working folders.</li>
+      <li>Delete any files left in the server's working folders, such as <code>.gdown</code> downloads and copies kept after a failed upload.</li>
     </ol>
     <p>Files in Google Drive stay in Drive and are governed by Google's own policies and controls. The owner can change or remove the "Anyone with the link" sharing on any uploaded file in Google Drive.</p>
 

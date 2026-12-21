@@ -85,7 +85,7 @@
           <li class="card">
             <code class="cmd">.gdul</code>
             <h3>Upload</h3>
-            <p>Upload a file or folder to the owner's Drive. Uploads are set to “anyone with the link can view” so a share link can be sent back in the chat.</p>
+            <p>Reply to a file and choose Direct (straight to Drive) or Via server. Uploads are set to “anyone with the link can view” so a share link can be sent back in the chat. A path on the server can be uploaded too.</p>
           </li>
           <li class="card">
             <code class="cmd">.gdown &lt;link or id&gt;</code>
@@ -143,7 +143,7 @@
         <div class="data-grid">
           <div>
             <p class="section-intro">Short version: the app works only with the owner's own Google Drive when he sends a command. It does not sell or rent Google data, or use it for advertising, analytics or AI training.</p>
-            <p>Two things worth knowing: files uploaded through the bot are set to “anyone with the link can view” so a share link can be returned in chat (the owner can change that in Drive at any time), and files the bot handles stay in a working folder on his server until he deletes them. The Google access token is kept in the owner's own hosted Redis database and in a credentials file on his server. Telegram receives whatever appears in the chat.</p>
+            <p>Worth knowing: files uploaded through the bot are set to “anyone with the link can view” so a share link can be returned in chat (the owner can change that in Drive at any time), and files downloaded with <code>.gdown</code>, or kept after a failed upload, stay in a working folder on his server until he deletes them. Uploads from Telegram can go straight to Drive without a copy on the server, or through the server, which deletes its copy once Drive confirms the file arrived. The Google access token is kept in the owner's own hosted Redis database and in a credentials file on his server. Telegram receives whatever appears in the chat.</p>
             <p>This website is static and hosted on GitHub Pages: no accounts, forms, analytics or cookies set by the site, and no third-party fonts or scripts. The host may keep standard server logs. Full details are in the Privacy Policy.</p>
             <p><a class="btn btn-ghost" href="privacy.html">Read the Privacy Policy</a></p>
           </div>
