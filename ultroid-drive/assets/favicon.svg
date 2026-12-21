@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">Ultroid Drive</title>
+  <rect width="512" height="512" rx="112" fill="#0b0f14"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="64">
+    <polyline points="104,150 214,256 104,362" stroke="#3ddc97"/>
+    <line x1="364" y1="384" x2="364" y2="136" stroke="#6ea8fe"/>
+    <polyline points="288,212 364,136 440,212" stroke="#6ea8fe"/>
+  </g>
+</svg>

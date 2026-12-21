@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service — Ultroid Drive</title>
+  <meta name="description" content="Terms of service for Ultroid Drive, a personal single-user Google Drive add-on for a private Telegram userbot.">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://projects.reyziehomelab.com/ultroid-drive/terms.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ultroid Drive">
+  <meta property="og:title" content="Terms of Service — Ultroid Drive">
+  <meta property="og:description" content="Terms of service for Ultroid Drive, a personal single-user Google Drive add-on for a private Telegram userbot.">
+  <meta property="og:url" content="https://projects.reyziehomelab.com/ultroid-drive/terms.html">
+  <meta property="og:image" content="https://projects.reyziehomelab.com/ultroid-drive/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ultroid Drive">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="./" class="brand"><img src="assets/logo.svg" class="brand-icon" width="32" height="32" alt="Ultroid Drive logo"><span class="brand-title">Ultroid Drive</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html" aria-current="page">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container doc">
+    <h1>Terms of Service</h1>
+    <p class="updated">Last updated: December 21, 2026</p>
+
+    <div class="callout">
+      <p><strong>In short:</strong> Ultroid Drive is a personal tool made by Reynold for his own use with his own Google Drive and Telegram account. It is not offered to the public, it is provided "as is" with no warranty, and how it handles data is described in the <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+
+    <h2 id="acceptance">Who this is for</h2>
+    <p>Ultroid Drive is a personal, single-user Google Drive add-on for a private Telegram userbot. It is intended for personal use by its owner, Reynold, only. It is not a public service: there are no user accounts or sign-ups, and it is not offered to anyone else.</p>
+    <p>These terms describe how the tool is provided and how it is meant to be used. Reading this website does not require any account or agreement.</p>
+
+    <h2 id="what-the-service-does">What the service does</h2>
+    <p>Ultroid Drive lets the owner manage his own Google Drive from his own Telegram account by sending commands to a userbot running on his private server. The commands are:</p>
+    <ul>
+      <li><code>.gdul</code> &ndash; upload a file (it can also create folders)</li>
+      <li><code>.gdown</code> &ndash; download a file by any Drive link or file ID</li>
+      <li><code>.gdsearch</code> &ndash; search files by name</li>
+      <li><code>.gdlist</code> &ndash; list files</li>
+      <li><code>.gdfolder</code> &ndash; get a link to the upload folder</li>
+    </ul>
+    <p>To do this it calls the Google Drive API using the owner's own Google authorization. Files and folders it uploads are automatically set to "Anyone with the link can view" so that a share link can be returned in the chat. What data is accessed, stored and deleted is described in the <a href="privacy.html">Privacy Policy</a>.</p>
+
+    <h2 id="your-responsibilities">The owner's responsibilities</h2>
+    <p>The owner is responsible for:</p>
+    <ul>
+      <li>using Ultroid Drive only with his own Google account and his own Drive data, or with data he has the right to handle;</li>
+      <li>keeping his server, his Redis database, his Telegram account and the stored OAuth token secure and private;</li>
+      <li>reviewing or removing the "Anyone with the link" sharing on uploaded files, and deleting files left in the server's working folders when they are no longer needed;</li>
+      <li>following the terms and policies of Google, Telegram and Redis when using their services; and</li>
+      <li>the files he chooses to upload, download or list with the commands above.</li>
+    </ul>
+
+    <h2 id="no-warranty">No warranty and limitation of liability</h2>
+    <p>Ultroid Drive is provided "as is" and "as available", without warranties of any kind, whether express or implied, including fitness for a particular purpose, reliability, availability or freedom from errors. It is a personal project and may change, break or stop working at any time.</p>
+    <p>To the fullest extent permitted by law, the author is not liable for any loss or damage arising from the use of, or inability to use, Ultroid Drive, including loss, corruption or unintended changes to files or data. The owner uses it at his own risk and should keep his own backups of anything important.</p>
+
+    <h2 id="third-party-services">Third-party services</h2>
+    <p>Ultroid Drive depends on services it does not control. It uses Google's APIs to reach Google Drive, Telegram to receive commands and show results, and Redis Cloud to host its settings database. Those services are governed by their own terms and privacy policies, and their availability or behavior can change without notice. Ultroid Drive is not affiliated with, endorsed by or sponsored by Google or Telegram. "Google Drive" is a trademark of Google LLC.</p>
+
+    <h2 id="changes">Changes</h2>
+    <p>These terms may be updated from time to time. When they are, this page will be changed and the "Last updated" date at the top will be revised. Because the owner is the only user, an update applies from the date shown.</p>
+
+    <h2 id="governing-note">Governing law</h2>
+    <p>These terms are governed by the laws applicable where the owner lives. They are meant to be read in plain, ordinary language and in good faith, and if any part of them cannot be enforced, the rest still applies.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>Questions about these terms can be sent through the owner's GitHub profile: <a href="https://github.com/Reynold29" rel="noopener">https://github.com/Reynold29</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <a href="./">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html" aria-current="page">Terms</a>
+      </nav>
+      <p>Not affiliated with Google or Telegram.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultroid Drive — a personal Google Drive add-on for a private Telegram userbot</title>
+  <meta name="description" content="Ultroid Drive is a personal, single-user Google Drive add-on for its owner's private Telegram userbot. Upload, download, search and list files on the owner's own Drive from Telegram commands. Not a public service: no accounts, no sign-up.">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://projects.reyziehomelab.com/ultroid-drive/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ultroid Drive">
+  <meta property="og:title" content="Ultroid Drive — personal Google Drive add-on for a private Telegram userbot">
+  <meta property="og:description" content="A single-user tool: send a command in Telegram and the owner's private server talks to the Google Drive API on his own Drive.">
+  <meta property="og:url" content="https://projects.reyziehomelab.com/ultroid-drive/">
+  <meta property="og:image" content="https://projects.reyziehomelab.com/ultroid-drive/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ultroid Drive logo on a dark background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ultroid Drive — personal Google Drive add-on for a private Telegram userbot">
+  <meta name="twitter:description" content="A single-user tool: send a command in Telegram and the owner's private server talks to the Google Drive API on his own Drive.">
+  <meta name="twitter:image" content="https://projects.reyziehomelab.com/ultroid-drive/assets/og-image.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a class="brand" href="./">
+        <img src="assets/logo.svg" class="brand-icon" width="32" height="32" alt="Ultroid Drive logo">
+        <span class="brand-title">Ultroid Drive</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-anchor" href="#what">What it does</a>
+        <a class="nav-anchor" href="#how">How it works</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Personal project · single user</p>
+          <h1 id="hero-title">Ultroid Drive</h1>
+          <p class="lead">A personal Google Drive add-on for its owner's private Telegram userbot, so he can upload files to, download files from, and search his own Drive by sending a command in chat.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#how">See how it works</a>
+            <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+          </div>
+          <p class="hero-note">Not offered to the public. No accounts, no sign-up.</p>
+        </div>
+
+        <figure class="terminal" aria-label="Example Telegram exchange">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="light light-r"></span><span class="light light-y"></span><span class="light light-g"></span>
+            <span class="terminal-title">Telegram · saved messages</span>
+          </div>
+          <div class="terminal-body">
+            <div class="msg msg-out"><code>.gdul report.pdf</code></div>
+            <div class="msg msg-in">Uploaded <strong>report.pdf</strong> to Drive</div>
+            <div class="msg msg-out"><code>.gdsearch invoice</code></div>
+            <div class="msg msg-in">Found 2 files: “invoice”<span class="cursor" aria-hidden="true"></span></div>
+          </div>
+          <figcaption class="terminal-cap">Illustrative example of the commands and replies.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="what" class="section" aria-labelledby="what-title">
+      <div class="container">
+        <h2 id="what-title">What it does</h2>
+        <p class="section-intro">Five commands, sent from the owner's own Telegram account. Each one works with the owner's Google Drive.</p>
+        <ul class="cards">
+          <li class="card">
+            <code class="cmd">.gdul</code>
+            <h3>Upload</h3>
+            <p>Upload a file or folder to the owner's Drive. Uploads are set to “anyone with the link can view” so a share link can be sent back in the chat.</p>
+          </li>
+          <li class="card">
+            <code class="cmd">.gdown &lt;link or id&gt;</code>
+            <h3>Download</h3>
+            <p>Download a file to the owner's private server, using any Drive link or file ID, including files others have shared with him.</p>
+          </li>
+          <li class="card">
+            <code class="cmd">.gdsearch &lt;name&gt;</code>
+            <h3>Search</h3>
+            <p>Search by name in the upload folder if one is set, otherwise across the whole Drive.</p>
+          </li>
+          <li class="card">
+            <code class="cmd">.gdlist</code>
+            <h3>List</h3>
+            <p>Send a list of files to the chat as a text file.</p>
+          </li>
+          <li class="card">
+            <code class="cmd">.gdfolder</code>
+            <h3>Folder link</h3>
+            <p>Show the link to the Drive folder that uploads go to.</p>
+          </li>
+          <li class="card card-note">
+            <span class="cmd-note">Single user by design</span>
+            <h3>Only the owner</h3>
+            <p>There is no public service here: just one person's private bot and his own Drive.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="section section-alt" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li class="step">
+            <h3>Send a command in Telegram</h3>
+            <p>The owner types a command such as <code>.gdul</code> or <code>.gdsearch</code> in his own Telegram chat.</p>
+          </li>
+          <li class="step">
+            <h3>His private server calls Google Drive</h3>
+            <p>The userbot, running on the owner's own server, calls the Google Drive API using the access he granted.</p>
+          </li>
+          <li class="step">
+            <h3>The reply appears in the chat</h3>
+            <p>A confirmation, a link or a text file is posted back in Telegram. Downloaded files are saved on the owner's server, not sent into the chat.</p>
+          </li>
+        </ol>
+        <p class="section-foot">The owner grants access once through Google sign-in (the only scope requested is Google Drive) and can revoke it at any time at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</p>
+      </div>
+    </section>
+
+    <section id="data" class="section" aria-labelledby="data-title">
+      <div class="container">
+        <h2 id="data-title">Your data</h2>
+        <div class="data-grid">
+          <div>
+            <p class="section-intro">Short version: the app works only with the owner's own Google Drive when he sends a command. It does not sell or rent Google data, or use it for advertising, analytics or AI training.</p>
+            <p>Two things worth knowing: files uploaded through the bot are set to “anyone with the link can view” so a share link can be returned in chat (the owner can change that in Drive at any time), and files the bot handles stay in a working folder on his server until he deletes them. The Google access token is kept in the owner's own hosted Redis database and in a credentials file on his server. Telegram receives whatever appears in the chat.</p>
+            <p>This website is static and hosted on GitHub Pages: no accounts, forms, analytics or cookies set by the site, and no third-party fonts or scripts. The host may keep standard server logs. Full details are in the Privacy Policy.</p>
+            <p><a class="btn btn-ghost" href="privacy.html">Read the Privacy Policy</a></p>
+          </div>
+          <ul class="checks">
+            <li>Only the owner's own Google Drive is accessed</li>
+            <li>Google data is not sold, rented or used for advertising, analytics or AI training</li>
+            <li>This website sets no cookies and has no analytics or forms</li>
+            <li>Google access can be revoked at any time</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="google-api" class="section section-alt" aria-labelledby="api-title">
+      <div class="container">
+        <h2 id="api-title">Google API Services disclosure</h2>
+        <div class="disclosure">
+          <p>Ultroid Drive's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+          <p><a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Ultroid Drive</p>
+        <p class="footer-small">A personal project by Reynold. Contact via <a href="https://github.com/Reynold29" rel="noopener">GitHub</a>.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/Reynold29" rel="noopener">GitHub</a>
+        <a href="https://myaccount.google.com/permissions" rel="noopener">Google permissions</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="footer-small footer-legal">Ultroid Drive is not affiliated with or endorsed by Google or Telegram. “Google Drive” is a trademark of Google LLC. © 2026 Reynold.</p>
+    </div>
+  </footer>
+</body>
+</html>
